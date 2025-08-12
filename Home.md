@@ -69,6 +69,21 @@
 2. 更新按钮仅更新本地文件，不会自动重载/重启，如果需要重载/重启，请手动点击重载/重启服务按钮。
 3. 如果订阅下载失败，将尝试使用本地文件，如果本地文件不存在，则启动失败。
 
+#### 插件与配置文件的交互
+
+插件约定了TAG，默认的约定TAG如下：
+
+|                   | TAG                | 模块        | 类型     | 所需参数       |
+| ----------------- | ------------------ | ----------- | -------- | -------------- |
+| Redirect          | redirect-in        | inbounds    | redirect | listen_port    |
+| TPROXY            | tproxy-in          | inbounds    | tproxy   | listen_port    |
+| TUN               | tun-in             | inbounds    | tun      | interface_name |
+| DNS 劫持          | dns-in             | inbounds    | direct   | listen_port    |
+| Fake-IP Ping 劫持 | fake-ip-dns-server | dns.servers | fake-ip  |                |
+
+- 需要在配置文件中添加对应的`inbound`和/或`dns.server`，后续插件通过TAG和类型，读取所需参数，用于防火墙规则生成。
+- 约定的TAG在uci配置中，可以通过uci命令进行修改，例如修改`Fake-IP Ping 劫持`所用的TAG，可以通过`uci set momo.core.fake_ip_dns_server_tag="tag_name" && uci commit momo`来修改。
+
 ### 代理配置
 
 此标签用于配置插件的代理行为。
