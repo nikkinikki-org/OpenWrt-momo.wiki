@@ -82,9 +82,9 @@
 | Fake-IP Ping 劫持 | fake-ip-dns-server | dns.servers | fake-ip  |                | momo.core.fake_ip_dns_server_tag |
 
 - 在配置文件中添加对应的`inbound`和/或`dns.server`，后续插件通过TAG和类型，读取所需参数，用于防火墙规则生成。
-- 约定的TAG在uci配置中，可以通过uci命令进行修改（`uci set "uci 配置项"="新的TAG" && uci commit momo`）。
+- 当启用了`Fake-IP Ping 劫持`且未找到`Fake-IP`的`dns.server`时，`Fake-IP Ping 劫持`会失效，但不会影响正常启动。
 - 插件的面板功能依赖`clash_api`，如未配置则面板相关功能将无法使用。
-- 当启用了`Fake-IP Ping 劫持`且未找到`Fake-IP`的`dns.server`时，`Fake-IP Ping 劫持`会失效，但不会影响正常启动，。
+- 如需修改约定的TAG的值，可以通过uci命令进行修改（`uci set "uci 配置项"="新的TAG" && uci commit momo`）。
 
 ### 代理配置
 
