@@ -73,17 +73,18 @@
 
 插件约定了TAG，默认的约定TAG如下：
 
-|                   | TAG                | 模块        | 类型     | 所需参数       |
-| ----------------- | ------------------ | ----------- | -------- | -------------- |
-| Redirect          | redirect-in        | inbounds    | redirect | listen_port    |
-| TPROXY            | tproxy-in          | inbounds    | tproxy   | listen_port    |
-| TUN               | tun-in             | inbounds    | tun      | interface_name |
-| DNS 劫持          | dns-in             | inbounds    | direct   | listen_port    |
-| Fake-IP Ping 劫持 | fake-ip-dns-server | dns.servers | fake-ip  |                |
+|                   | TAG                | 模块        | 类型     | 所需参数       | uci 配置项                       |
+| ----------------- | ------------------ | ----------- | -------- | -------------- | -------------------------------- |
+| Redirect          | redirect-in        | inbounds    | redirect | listen_port    | momo.core.redirect_inbound_tag   |
+| TPROXY            | tproxy-in          | inbounds    | tproxy   | listen_port    | momo.core.tproxy_inbound_tag     |
+| TUN               | tun-in             | inbounds    | tun      | interface_name | momo.core.tun_inbound_tag        |
+| DNS 劫持          | dns-in             | inbounds    | direct   | listen_port    | momo.core.dns_inbound_tag        |
+| Fake-IP Ping 劫持 | fake-ip-dns-server | dns.servers | fake-ip  |                | momo.core.fake_ip_dns_server_tag |
 
-- 需要在配置文件中添加对应的`inbound`和/或`dns.server`，后续插件通过TAG和类型，读取所需参数，用于防火墙规则生成。
-- 约定的TAG在uci配置中，可以通过uci命令进行修改，例如修改`Fake-IP Ping 劫持`所用的TAG，可以通过`uci set momo.core.fake_ip_dns_server_tag="tag_name" && uci commit momo`来修改。
+- 在配置文件中添加对应的`inbound`和/或`dns.server`，后续插件通过TAG和类型，读取所需参数，用于防火墙规则生成。
+- 约定的TAG在uci配置中，可以通过uci命令进行修改（`uci set "uci 配置项"="新的TAG" && uci commit momo`）。
 - 插件的面板功能依赖`clash_api`，如未配置则面板相关功能将无法使用。
+- 当启用了`Fake-IP Ping 劫持`且未找到`Fake-IP`的`dns.server`时，`Fake-IP Ping 劫持`会失效，但不会影响正常启动，。
 
 ### 代理配置
 
