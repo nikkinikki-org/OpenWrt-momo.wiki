@@ -83,6 +83,7 @@
 
 - 需要在配置文件中添加对应的`inbound`和/或`dns.server`，后续插件通过TAG和类型，读取所需参数，用于防火墙规则生成。
 - 约定的TAG在uci配置中，可以通过uci命令进行修改，例如修改`Fake-IP Ping 劫持`所用的TAG，可以通过`uci set momo.core.fake_ip_dns_server_tag="tag_name" && uci commit momo`来修改。
+- 插件的面板功能依赖`clash_api`，如未配置则面板相关功能将无法使用。
 
 ### 代理配置
 
